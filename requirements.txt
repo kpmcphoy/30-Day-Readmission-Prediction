@@ -1,0 +1,6 @@
+pandas==3.0.*
+scikit-learn==1.7.*
+xgboost==3.4.*
+shap==0.54.*
+matplotlib==3.10.*
+numpy
