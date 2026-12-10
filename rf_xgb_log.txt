@@ -1,0 +1,74 @@
+Train 69,519 | Validation 14,911 | Test 14,913 | Predictors 266
+
+=== random_forest: trying 8 settings (chosen on validation AUROC) ===
+  [1/8] val AUROC 0.6750  (5s)  {'n_estimators': 300, 'max_depth': 16, 'min_samples_leaf': 5, 'max_features': 'sqrt'}
+  [2/8] val AUROC 0.6693  (5s)  {'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 40, 'max_features': 0.3}
+  [3/8] val AUROC 0.6695  (5s)  {'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.3}
+  [4/8] val AUROC 0.6706  (10s)  {'n_estimators': 200, 'max_depth': 16, 'min_samples_leaf': 5, 'max_features': 0.3}
+  [5/8] val AUROC 0.6719  (8s)  {'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 40, 'max_features': 0.3}
+  [6/8] val AUROC 0.6730  (2s)  {'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 40, 'max_features': 'sqrt'}
+  [7/8] val AUROC 0.6729  (2s)  {'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 5, 'max_features': 'sqrt'}
+  [8/8] val AUROC 0.6685  (1s)  {'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 40, 'max_features': 'sqrt'}
+  Best random_forest: validation AUROC 0.6750  {'n_estimators': 300, 'max_depth': 16, 'min_samples_leaf': 5, 'max_features': 'sqrt'}
+
+=== xgboost: trying 12 settings (chosen on validation AUROC) ===
+  [1/12] val AUROC 0.6804  (2s)  {'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.7, 'colsample_bytree': 1.0, 'reg_lambda': 1}  trees used: 147
+  [2/12] val AUROC 0.6790  (4s)  {'max_depth': 3, 'learning_rate': 0.05, 'min_child_weight': 5, 'subsample': 0.7, 'colsample_bytree': 1.0, 'reg_lambda': 1}  trees used: 413
+  [3/12] val AUROC 0.6765  (7s)  {'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 1.0, 'colsample_bytree': 1.0, 'reg_lambda': 5}  trees used: 987
+  [4/12] val AUROC 0.6810  (4s)  {'max_depth': 6, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.7, 'colsample_bytree': 0.7, 'reg_lambda': 1}  trees used: 342
+  [5/12] val AUROC 0.6799  (5s)  {'max_depth': 4, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.85, 'colsample_bytree': 0.5, 'reg_lambda': 10}  trees used: 618
+  [6/12] val AUROC 0.6787  (4s)  {'max_depth': 4, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.7, 'colsample_bytree': 1.0, 'reg_lambda': 5}  trees used: 495
+  [7/12] val AUROC 0.6756  (2s)  {'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 10, 'subsample': 0.85, 'colsample_bytree': 0.7, 'reg_lambda': 1}  trees used: 191
+  [8/12] val AUROC 0.6772  (4s)  {'max_depth': 3, 'learning_rate': 0.05, 'min_child_weight': 10, 'subsample': 0.7, 'colsample_bytree': 1.0, 'reg_lambda': 5}  trees used: 465
+  [9/12] val AUROC 0.6765  (4s)  {'max_depth': 6, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 1.0, 'colsample_bytree': 1.0, 'reg_lambda': 5}  trees used: 399
+  [10/12] val AUROC 0.6784  (7s)  {'max_depth': 3, 'learning_rate': 0.05, 'min_child_weight': 1, 'subsample': 1.0, 'colsample_bytree': 0.7, 'reg_lambda': 10}  trees used: 930
+  [11/12] val AUROC 0.6799  (2s)  {'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.85, 'colsample_bytree': 1.0, 'reg_lambda': 10}  trees used: 199
+  [12/12] val AUROC 0.6792  (4s)  {'max_depth': 6, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.7, 'colsample_bytree': 0.5, 'reg_lambda': 10}  trees used: 333
+  Best xgboost: validation AUROC 0.6810  {'max_depth': 6, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.7, 'colsample_bytree': 0.7, 'reg_lambda': 1}
+
+Bootstrapping test AUROC (1000 resamples, resampling encounters)...
+
+=== TEST SET RESULTS (looked at once) ===
+
+random_forest
+  ROC-AUC 0.6735  (95% CI 0.6594 to 0.6869)
+  PR-AUC 0.2311 | Brier 0.0946 | threshold 0.121
+  Sensitivity 0.563 | Specificity 0.682 | Precision 0.181 | F1 0.274
+  Difference vs logistic regression: +0.0048 (95% CI -0.0022 to +0.0113; CI includes 0)
+
+xgboost
+  ROC-AUC 0.6773  (95% CI 0.6639 to 0.6903)
+  PR-AUC 0.2321 | Brier 0.0936 | threshold 0.114
+  Sensitivity 0.595 | Specificity 0.658 | Precision 0.179 | F1 0.275
+  Difference vs logistic regression: +0.0086 (95% CI +0.0023 to +0.0145; CI excludes 0)
+
+logreg
+  ROC-AUC 0.6687  (95% CI 0.6546 to 0.6809)
+  PR-AUC 0.2138 | Brier 0.0949 | threshold 0.115
+  Sensitivity 0.542 | Specificity 0.693 | Precision 0.181 | F1 0.271
+
+Top 10 features (XGBoost, gain):
+  number_inpatient: 0.0435
+  discharge_disposition_id_22: 0.0299
+  discharge_disposition_id_1: 0.0292
+  discharge_disposition_id_5: 0.0115
+  discharge_disposition_id_2: 0.0115
+  admission_type_id_6: 0.0102
+  diag_1_Other: 0.0101
+  discharge_disposition_id_3: 0.0094
+  medical_specialty_Hematology: 0.0083
+  number_emergency: 0.0082
+
+Top 10 features (random forest, impurity):
+  number_inpatient: 0.1479
+  num_lab_procedures: 0.0572
+  num_medications: 0.0544
+  time_in_hospital: 0.0410
+  number_emergency: 0.0363
+  discharge_disposition_id_22: 0.0325
+  age: 0.0320
+  number_diagnoses: 0.0311
+  discharge_disposition_id_1: 0.0292
+  num_procedures: 0.0251
+
+Saved ROC curve plot.

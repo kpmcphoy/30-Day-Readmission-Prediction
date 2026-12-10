@@ -1,0 +1,50 @@
+Train 69,519 | Validation 14,911 | Test 14,913 | Predictors 266
+
+[1] Choosing regularization strength (C) on the validation set
+      C = 0.001  validation AUROC = 0.6615
+      C = 0.01   validation AUROC = 0.6693
+      C = 0.1    validation AUROC = 0.6708
+      C = 1.0    validation AUROC = 0.6700
+      C = 10.0   validation AUROC = 0.6699
+    Best: C = 0.1 (validation AUROC 0.6708)
+
+[2] Decision threshold from validation (Youden's J): 0.115
+    (The default 0.5 would flag very few patients, because only about 11% are readmitted.)
+
+[3] TEST SET RESULTS (looked at once, after all choices were made)
+    ROC-AUC:   0.6687
+    PR-AUC:    0.2138  (a no-skill model scores about 0.111)
+    Brier:     0.0949
+
+    Validation-chosen threshold (0.115):
+      Confusion matrix  TN=9,150  FP=4,105  FN=747  TP=911
+      Sensitivity 0.549 | Specificity 0.690 | Precision 0.182 | F1 0.273 | Accuracy 0.675
+
+    Default 0.5 threshold (0.5):
+      Confusion matrix  TN=13,215  FP=40  FN=1,615  TP=43
+      Sensitivity 0.026 | Specificity 0.997 | Precision 0.518 | F1 0.049 | Accuracy 0.889
+
+[4] Strongest predictors (odds ratios)
+    >1 raises risk, <1 lowers it. Numeric columns are per 1 standard deviation.
+    Top 10 raising risk:
+      discharge_disposition_id_22: 2.24
+      medical_specialty_Hematology: 1.88
+      discharge_disposition_id_28: 1.83
+      medical_specialty_Hematology/Oncology: 1.69
+      discharge_disposition_id_15: 1.51
+      medical_specialty_PhysicalMedicineandRehabilitation: 1.49
+      discharge_disposition_id_5: 1.47
+      number_inpatient: 1.39
+      diag_2_Neoplasms: 1.34
+      medical_specialty_Oncology: 1.31
+    Top 10 lowering risk:
+      discharge_disposition_id_23: 0.51
+      discharge_disposition_id_25: 0.54
+      discharge_disposition_id_1: 0.63
+      medical_specialty_Orthopedics-Reconstructive: 0.70
+      medical_specialty_Surgery-Cardiovascular/Thoracic: 0.71
+      medical_specialty_ObstetricsandGynecology: 0.74
+      discharge_disposition_id_6: 0.75
+      medical_specialty_Otolaryngology: 0.75
+      diag_3_Unknown: 0.77
+      medical_specialty_Pediatrics-Endocrinology: 0.77

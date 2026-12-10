@@ -1,0 +1,29 @@
+Loaded 101,766 encounters, 50 columns, 71,518 unique patients
+Duplicate encounter IDs: 0
+
+[1] Outcome: readmitted '<30' = 1, all else = 0. Positive rate: 11.16%
+
+[2] Excluded death/hospice discharges [11, 13, 14, 19, 20, 21]: removed 2,423, 99,343 remain. Positive rate: 11.39%
+
+[3] Missing values (% of rows) before cleaning:
+      weight: 96.9%
+      medical_specialty: 48.9%
+      payer_code: 39.7%
+      race: 2.2%
+      diag_3: 1.4%
+      diag_2: 0.4%
+    Dropped 'weight' (too much missing data).
+    Filled payer_code, medical_specialty, race with 'Unknown'.
+
+[4] Dropped ID columns and constant columns: ['examide', 'citoglipton']
+
+[5] Grouped diag_1/2/3 into clinical categories, converted age bands to midpoints, treated admission/discharge codes as categories.
+
+[6] One-hot encoded categorical columns: 266 predictor columns.
+    (Scaling is NOT done here. Do it inside the modeling step, fit on train only, to avoid leakage.)
+
+[7] Split by patient (seed 42). No patient appears in more than one set.
+      train: 69,519 encounters, 48,993 patients, positive rate 11.39%
+      val: 14,911 encounters, 10,498 patients, positive rate 11.67%
+      test: 14,913 encounters, 10,499 patients, positive rate 11.12%
+    Patient overlap between sets: 0 (should be 0)

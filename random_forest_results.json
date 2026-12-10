@@ -1,0 +1,35 @@
+{
+  "model": "random_forest",
+  "test_roc_auc": 0.6735377641593701,
+  "auc_ci_low": 0.659356798026049,
+  "auc_ci_high": 0.6868913747554953,
+  "test_pr_auc": 0.23109422534456986,
+  "test_brier": 0.09463305629930781,
+  "threshold": 0.121,
+  "sensitivity": 0.5627261761158022,
+  "specificity": 0.6824594492644285,
+  "precision": 0.18144690781796965,
+  "f1": 0.27441176470588236,
+  "accuracy": 0.6691477234627506,
+  "auc_diff_vs_logreg": 0.004809847115980204,
+  "diff_ci_low": -0.0022296930901099716,
+  "diff_ci_high": 0.01127204950188636,
+  "confusion_at_threshold": {
+    "threshold": 0.121,
+    "TP": 933,
+    "FP": 4209,
+    "TN": 9046,
+    "FN": 725,
+    "sensitivity": 0.5627261761158022,
+    "specificity": 0.6824594492644285,
+    "precision": 0.18144690781796965,
+    "f1": 0.27441176470588236,
+    "accuracy": 0.6691477234627506
+  },
+  "best_config": {
+    "n_estimators": 300,
+    "max_depth": 16,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  }
+}

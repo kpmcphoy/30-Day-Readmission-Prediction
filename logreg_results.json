@@ -1,0 +1,32 @@
+{
+  "model": "logistic_regression",
+  "C": 0.1,
+  "test_roc_auc": 0.6687279170433899,
+  "test_pr_auc": 0.21383775332206512,
+  "test_brier": 0.09486323786449319,
+  "test_positive_rate": 0.11117816670019447,
+  "at_validation_threshold": {
+    "threshold": 0.115,
+    "TP": 911,
+    "FP": 4105,
+    "TN": 9150,
+    "FN": 747,
+    "sensitivity": 0.5494571773220748,
+    "specificity": 0.6903055450773293,
+    "precision": 0.1816188197767145,
+    "f1": 0.2729997003296374,
+    "accuracy": 0.6746462817675853
+  },
+  "at_default_0.5": {
+    "threshold": 0.5,
+    "TP": 43,
+    "FP": 40,
+    "TN": 13215,
+    "FN": 1615,
+    "sensitivity": 0.025934861278648975,
+    "specificity": 0.996982270841192,
+    "precision": 0.5180722891566265,
+    "f1": 0.04939689833429064,
+    "accuracy": 0.8890230000670556
+  }
+}

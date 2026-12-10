@@ -1,0 +1,37 @@
+{
+  "model": "xgboost",
+  "test_roc_auc": 0.6773419594035344,
+  "auc_ci_low": 0.6639498749958825,
+  "auc_ci_high": 0.6903065337702904,
+  "test_pr_auc": 0.2320573055187085,
+  "test_brier": 0.09361838875046044,
+  "threshold": 0.114,
+  "sensitivity": 0.594692400482509,
+  "specificity": 0.6579403998491136,
+  "precision": 0.1786231884057971,
+  "f1": 0.2747283365840067,
+  "accuracy": 0.6509086032320794,
+  "auc_diff_vs_logreg": 0.008614042360144514,
+  "diff_ci_low": 0.00227832914146793,
+  "diff_ci_high": 0.014484183036232494,
+  "confusion_at_threshold": {
+    "threshold": 0.114,
+    "TP": 986,
+    "FP": 4534,
+    "TN": 8721,
+    "FN": 672,
+    "sensitivity": 0.594692400482509,
+    "specificity": 0.6579403998491136,
+    "precision": 0.1786231884057971,
+    "f1": 0.2747283365840067,
+    "accuracy": 0.6509086032320794
+  },
+  "best_config": {
+    "max_depth": 6,
+    "learning_rate": 0.03,
+    "min_child_weight": 5,
+    "subsample": 0.7,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1
+  }
+}
