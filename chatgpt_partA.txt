@@ -1,0 +1,239 @@
+
+
+Hospital Readmission Prediction: Diabetes Dataset
+I analyzed the uploaded diabetic_data.csv dataset and will use readmission within 30 days (readmitted = "<30") as the positive outcome.
+
+1. Dataset overview
+The dataset contains:
+
+Metric
+
+Result
+
+Total hospital encounters
+
+101,766
+
+Total variables
+
+50
+
+Unique patients
+
+71,518
+
+Encounters with readmission under 30 days
+
+11,357
+
+Encounters with readmission over 30 days
+
+35,545
+
+Encounters with no readmission
+
+54,864
+
+The positive outcome represents approximately 11.16% of encounters.
+
+This is an imbalanced classification problem: most encounters do not have a documented readmission within 30 days. Therefore, accuracy alone would not be an adequate way to evaluate the model.
+
+An important consideration is that some patients appear multiple times in the dataset. I will account for repeated patients when splitting the data so that encounters from the same patient do not appear in both the training and testing sets.
+
+2. Model selected
+Model trained and evaluated
+I selected a HistGradientBoostingClassifier (Gradient Boosting) using scikit-learn.
+
+This model builds multiple decision trees sequentially, with each new tree attempting to improve on errors made by previous trees.
+
+I chose it because:
+
+It can identify nonlinear relationships between patient characteristics and readmission.
+
+It handles interactions between clinical and administrative variables.
+
+It works well with mixed numerical and categorical data.
+
+It supports class weighting to address the imbalance between readmitted and non-readmitted encounters.
+
+3. Data preparation and splitting
+I used the following preparation steps:
+
+Defined the target: <30 was coded as 1 (readmitted); >30 and NO were coded as 0.
+
+Removed identifiers: encounter_id and patient_nbr were excluded as predictive features.
+
+Handled missing values: The dataset uses ? for missing categorical values. These were converted to missing values. Numerical variables were imputed using their median, and categorical variables using their most frequent value.
+
+Encoded categorical variables: One-hot encoding was used, with infrequent categories grouped together.
+
+Addressed class imbalance: The model used balanced class weights.
+
+Split the data: An approximately 80/20 patient-grouped, stratified split was used.
+
+Training and testing split
+
+Training set
+
+81,412 encounters
+
+Testing set
+
+20,354 encounters
+
+No patient overlap between training and testing groups.
+
+4. Model performance
+The model was evaluated on the held-out testing dataset.
+
+Performance metrics
+
+0.6725
+AUROC
+
+Area under ROC curve
+0.2136
+AUPRC
+
+Area under precision-recall curve
+65.47%
+Accuracy
+
+57.48%
+Recall
+
+17.73%
+Precision
+
+27.10%
+F1 score
+
+What does the AUROC mean?
+The AUROC of 0.6725 indicates that the model has a moderate ability to distinguish between patients who will be readmitted within 30 days and those who will not.
+
+For context:
+
+0.50 = Random classification
+
+0.60–0.70 = Weak to moderate discrimination
+
+0.70–0.80 = Acceptable discrimination
+
+0.80–0.90 = Good discrimination
+
+Above 0.90 = Excellent discrimination
+
+The model performs better than random classification, but there is room for improvement.
+
+Confusion matrix
+Using a classification threshold of 0.50:
+
+Actual outcome
+
+Predicted no
+
+Predicted yes
+
+No readmission
+
+12,020
+
+6,062
+
+Readmission within 30 days
+
+966
+
+1,306
+
+The model correctly identified 1,306 patients who were readmitted within 30 days.
+
+Its recall of approximately 57.5% means it identified more than half of the actual early readmissions. However, its precision of 17.7% means many predicted readmissions were false positives.
+
+5. Most important predictors
+I used permutation importance to identify which variables contributed most to the model's predictive performance.
+
+This method measures how much AUROC decreases when the values of an individual variable are randomly shuffled.
+
+Top predictors
+
+Relative importance measured by decrease in AUROC when shuffled.
+
+1. Number of inpatient visits
+
+0.0784
+
+2. Discharge disposition
+
+0.0456
+
+3. Primary diagnosis (diag_1)
+
+0.0056
+
+4. Number of emergency visits
+
+0.0052
+
+5. Number of medications
+
+0.0047
+
+6. Time in hospital
+
+0.0044
+
+7. Number of diagnoses
+
+0.0039
+
+8. Third diagnosis (diag_3)
+
+0.0031
+
+9. Second diagnosis (diag_2)
+
+0.0030
+
+10. Medical specialty
+
+0.0020
+
+Interpretation
+Three particularly important findings stand out:
+
+Number of inpatient visits: Patients with more previous inpatient encounters were more likely to experience another readmission. This was the strongest predictor.
+
+Discharge disposition: The patient's discharge destination or disposition was strongly associated with subsequent readmission.
+
+Diagnosis information: Primary and secondary diagnoses contributed to predicting readmission, suggesting that the patient's underlying medical conditions are relevant.
+
+Other useful predictors included emergency department visits, medication count, length of stay, and number of diagnoses.
+
+These are predictive associations, not evidence that any variable causes readmission.
+
+6. Limitations and opportunities for improvement
+The results should be interpreted with several limitations in mind:
+
+The model's AUROC indicates moderate predictive performance rather than strong clinical prediction.
+
+The relatively low precision means additional work is needed to reduce false-positive predictions.
+
+The dataset contains repeated hospital encounters, which is why patient-level splitting was important.
+
+The dataset does not establish a chronological external validation period, so prospective performance is unknown.
+
+Discharge disposition is available at discharge, making this model appropriate for a discharge-time prediction workflow, but not necessarily for an earlier prediction during hospitalization.
+
+Potential improvements include comparing Random Forest, XGBoost, and Logistic Regression; tuning classification thresholds; and evaluating calibration.
+
+7. Overall conclusion
+The HistGradientBoosting model demonstrated a moderate ability to predict 30-day hospital readmissions among patients with diabetes, achieving an AUROC of 0.6725 on the held-out test set.
+
+The most influential predictors were previous inpatient visits, discharge disposition, primary diagnosis, emergency visits, and medication count.
+
+The results suggest that prior hospital utilization and characteristics of the current hospitalization are important indicators of readmission risk. Although the model requires further improvement before clinical use, it provides a useful baseline for investigating machine-learning approaches to hospital readmission prediction.
+
+One limitation with the deliverable: The analysis and model evaluation were completed, but I could not generate the downloadable Python script or serialized model file because data analysis is temporarily unavailable. It is estimated to become available again in approximately 24 hours, although that is not guaranteed.
+
+The next useful step would be to compare this model against Logistic Regression and Random Forest using the same patient-level split, so you can determine whether gradient boosting actually provides the best predictive performance.

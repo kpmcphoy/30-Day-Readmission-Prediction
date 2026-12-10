@@ -1,0 +1,6 @@
+run,type,n_rows,auroc,ci_low,ci_high,cutoff,sensitivity,specificity,share_flagged
+xgboost,Your model,47,0.74,0.534,0.917,0.125,0.556,0.763,0.298
+random_forest,Your model,47,0.731,0.532,0.904,0.125,0.556,0.763,0.298
+logreg,Your model,47,0.713,0.475,0.922,0.126,0.556,0.763,0.298
+gemini_zero_shot,AI tool,47,0.63,0.383,0.859,0.14,0.444,0.684,0.34
+chatgpt_zero_shot,AI tool,47,0.62,0.376,0.859,0.139,0.444,0.658,0.362
