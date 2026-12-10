@@ -39,11 +39,12 @@ Thresholds are chosen on the validation set (Youden's J), and the test set is us
 ## Repository contents
 
 - `data_prep.py`, `baseline_logreg.py`, `rf_xgb_models.py`, `shap_analysis.py`, `ai_comparison.py`: the analysis scripts.
-- `logs_and_results/`: run logs, tuning log, model comparison, saved predictions, feature importance and SHAP values, and figures.
-- `ai_comparison/`: the prompts, the Gemini and ChatGPT responses, and the scoring results (Appendix A to C of the paper).
+- `prep_log.txt`, `logreg_log.txt`, `rf_xgb_log.txt`, `tuning_log.csv`: run logs.
+- `model_comparison.csv`, `*_results.json`, `test_predictions_all.csv`, feature importance and SHAP files, and the figures: results.
+- `prompt_zero_shot.txt`, `sample_prompt_rows.json`, `gemini_*` and `chatgpt_*` files: the Gemini and ChatGPT comparison (Appendix A to C of the paper).
 
 ## Notes
 
-- `ai_comparison/` does not include the answer key (`sample_key.csv`), which holds the true outcomes for the 100 sampled encounters.
+- The answer key (`sample_key.csv`) is not included. It holds the true outcomes for the 100 sampled encounters.
 - The code was written with help from Claude, an AI assistant, and was run by the author.
 - SHAP shows what a model relies on. It does not show that a predictor causes readmission.
